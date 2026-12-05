@@ -1,0 +1,6 @@
+config.php
+*.log
+*.bak
+/vendor/
+.DS_Store
+Thumbs.db
