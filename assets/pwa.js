@@ -1,5 +1,77 @@
 // PWA: daftarkan service worker + tombol "Install" (.btn-install, tersembunyi sampai bisa dipakai)
 (() => {
+  const tema = document.createElement('link');
+  tema.rel = 'stylesheet';
+  tema.href = 'assets/app.css';
+  document.head.appendChild(tema);
+
+  const formLogin = document.getElementById('fLogin');
+  if (formLogin) {
+    const fieldUser = formLogin.querySelector('[name="username"]');
+    const fieldPass = formLogin.querySelector('[name="password"]');
+    if (fieldUser && fieldPass && !formLogin.dataset.fieldsScoped) {
+      fieldUser.name = 'gajiart_username';
+      fieldPass.name = 'gajiart_password';
+      fieldUser.autocomplete = 'section-gajiart username';
+      fieldPass.autocomplete = 'section-gajiart current-password';
+      Object.defineProperty(formLogin, 'username', { configurable:true, value:fieldUser });
+      Object.defineProperty(formLogin, 'password', { configurable:true, value:fieldPass });
+      formLogin.addEventListener('formdata', event => {
+        event.formData.set('username', fieldUser.value);
+        event.formData.set('password', fieldPass.value);
+      });
+      formLogin.dataset.fieldsScoped = '1';
+    }
+  }
+
+  const footer = document.querySelector('footer.no-print');
+  if (footer && !footer.dataset.appVersion) {
+    const versi = document.createElement('span');
+    versi.className = 'ms-1';
+    versi.textContent = '· Versi 2.0';
+    footer.appendChild(versi);
+    footer.dataset.appVersion = '2.0';
+  }
+
+  // Kelompokkan navigasi agar tautan tetap mudah ditemukan di desktop maupun Android.
+  const nav = document.querySelector('.navbar-nav');
+  if (nav) {
+    const tautan = Array.from(nav.querySelectorAll('a[href]'));
+    const ambil = file => tautan.find(a => a.getAttribute('href') === `${file}.php`);
+    const dashboard = ambil('index');
+    const item = file => {
+      const a = ambil(file);
+      if (!a) return null;
+      const clone = a.cloneNode(true);
+      clone.className = 'dropdown-item' + (a.classList.contains('active') ? ' active' : '');
+      return clone;
+    };
+    const group = (label, icon, files) => {
+      const links = files.map(item).filter(Boolean);
+      if (!links.length) return null;
+      const li = document.createElement('li'); li.className = 'nav-item dropdown';
+      const toggle = document.createElement('a');
+      toggle.className = 'nav-link dropdown-toggle' + (links.some(a => a.classList.contains('active')) ? ' active fw-semibold' : '');
+      toggle.href = '#'; toggle.setAttribute('role', 'button'); toggle.setAttribute('data-bs-toggle', 'dropdown'); toggle.setAttribute('aria-expanded', 'false');
+      toggle.innerHTML = `<i class="bi ${icon}"></i> ${label}`;
+      const menu = document.createElement('ul'); menu.className = 'dropdown-menu';
+      links.forEach(a => { const row = document.createElement('li'); row.appendChild(a); menu.appendChild(row); });
+      li.append(toggle, menu);
+      return li;
+    };
+    const dashboardItem = dashboard?.closest('li')?.cloneNode(true);
+    if (dashboardItem) {
+      const a = dashboardItem.querySelector('a');
+      a.className = 'nav-link' + (dashboard.classList.contains('active') ? ' active fw-semibold' : '');
+    }
+    nav.replaceChildren(...[
+      dashboardItem,
+      group('Data', 'bi-grid', ['art', 'absensi', 'rekap', 'rekap_gaji']),
+      group('Keuangan', 'bi-wallet2', ['bon', 'bonus', 'gaji']),
+      group('Pengaturan', 'bi-sliders', ['libur', 'pengaturan'])
+    ].filter(Boolean));
+  }
+
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});   // hanya jalan di HTTPS / localhost
 
   const tombol = document.querySelectorAll('.btn-install');
