@@ -1,1 +1,144 @@
-Yªηx-®ιάjΧΆλiΊΪ+§j[h‘ιάΆινΧΝ8N‹Z–‹­¦λew¬Τ΄΄€τττττττττττττττττττττττττττττττττττττττττττττττττττττττττ(΄΄€…Ρ…‰…Ν”θΑ…εΙ½±±}…ΙΠ€€΅Α±¥­…Ν¤A•Ή…©¥…ΈΝ¥ΝΡ•ΈIΥµ… Q…Ή„¤(΄΄€	Υ…Π‘…Ρ…‰…Ν”‘Υ±Τ€΅½±±…Ρ¥½ΈΥΡαµΡ}ΥΉ¥½‘•}¤¤±•έ…ΠΑ΅Α5ε‘µ¥Έ€ΌA…Ή•°°(΄΄€Α¥±¥ ‘…Ρ…‰…Ν”¥ΡΤ°‰…ΙΤ%µΑ½ΙΠ™¥±”¥Ή¤Έ¤΅½ΝΡ¥ΉΉ…µ„‘…Ρ…‰…Ν”‰¥…Ν…Ήε„(΄΄€‰•Ι…έ…±…Έ°µ¥ΜΈΤΔΘΜΠΥ}Α…εΙ½±°θΝ•ΝΥ…¥­…Έ	}95‘¤½Ή™¥ΉΑ΅ΐΈ(΄΄€τττττττττττττττττττττττττττττττττττττττττττττττττττττττττ((΄΄A•ΉΥΉ„€΅±½¥Έ¤Έ•™…Υ±Πθ…‘µ¥Έ€Ό…‘µ¥ΈΔΘΜ€€΄ψΝ••Ι„…ΉΡ¤„)IQQ	1ΥΝ•ΙΜ€ (€¥%9PUQ=}%9I59PAI%5Id-d°(€ΥΝ•ΙΉ…µ”YI!H Τΐ¤9=P9U10U9%EU°(€Α…ΝΝέ½ΙYI!H ΘΤΤ¤9=P9U10°(€Ή…µ„YI!H Δΐΐ¤9=P9U10(¤9%9υ%ΉΉ½μ()%9MIP%9Q<ΥΝ•ΙΜ€΅ΥΝ•ΙΉ…µ”°Α…ΝΝέ½Ι°Ή…µ„¤Y1UL( …‘µ¥Έ°€ΙδΔΐ‘±…iM°ΤΉ5½!ΐΗ]τβΪ$z{-®ιάjΧβ–ζΆdυ$T”tβ΄U’†&φεφ–B’$TdU$Tδ4U2&φβ†–B’τβDTΔUDR444DRΐΆdυ$T”tβ΄U’‡Vζvv¦–εφ–B’$TdU$Tδ4U2Vζvv¦–β†–B’τβDTΔUDR444DPΆ’Tδt”δSΤ–ζζτD#° ΆÒÒ&φηW2†F—FΦ&†¶β¶Rv¦’¤5$TDRD$ΔR&φηW2€Ά–B”εBUDυτ”δ5$TΤTεB$”Τ%’΄U’ΐΆ'Eφ–B”εBδυBεTΔΒΐΆFζvvΒDDRδυBεTΔΒΐΆ§VΦΖ‚DT4”ΤΒƒ"Γ’δυBεTΔΒΐΆ¶WFW&ζvβd$4„"ƒ#SR’ΐΆVζvv¦–εφ–B”εBεTΔΒΒÒÒFW&—6’Ò7VF‚F–&–&¶ΰΆdυ$T”tβ΄U’†'Eφ–B’$TdU$Tδ4U2'B†–B’τβDTΔUDR444DRΐΆdυ$T”tβ΄U’‡Vζvv¦–εφ–B’$TdU$Tδ4U2Vζvv¦–β†–B’τβDTΔUDR4UBεTΔΐΆ’Tδt”δSΤ–ζζτD#° ΆÒÒ†&’Ζ–'W"ζ6–φζΒς7WF’&W'6Φ„Φ–ζvwR7VF‚χFφΦF—2Ζ–'W"¤5$TDRD$ΔR†&•φΖ–'W"€ΆFζvvΒDDR$”Τ%’΄U’ΐΆ¶WFW&ζvβd$4„"ƒS’δυBεTΔΐΆ’Tδt”δSΤ–ζζτD#°
+-- =========================================================
+--  Database: payroll_art  (Aplikasi Penggajian Asisten Rumah Tangga)
+--  Buat database dulu (collation utf8mb4_unicode_ci) lewat phpMyAdmin / cPanel,
+--  pilih database itu, baru Import file ini. Di hosting nama database biasanya
+--  berawalan, mis. u12345_payroll: sesuaikan DB_NAME di config.php.
+-- =========================================================
+
+-- Pengguna (login). Default: admin / admin123  -> segera ganti!
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  nama VARCHAR(100) NOT NULL
+) ENGINE=InnoDB;
+
+INSERT INTO users (username, password, nama) VALUES
+('admin', '$2y$10$laZSl5.GMoHp1H2ZuIkAm.V6PbomJmqvHRL0ZA1ZmDr.he6tgfGLq', 'Administrator');
+
+-- Token "simpan login 1 bulan" (cookie berisi selector:validator, di sini hanya hash validator)
+CREATE TABLE user_tokens (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  selector CHAR(24) NOT NULL UNIQUE,
+  validator_hash CHAR(64) NOT NULL,
+  expires DATETIME NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- Pengaturan umum
+CREATE TABLE pengaturan (
+  kunci VARCHAR(50) PRIMARY KEY,
+  nilai VARCHAR(255) NOT NULL
+) ENGINE=InnoDB;
+
+INSERT INTO pengaturan (kunci, nilai) VALUES
+('nama_rumah',            'Keluarga Saya'),
+('jam_berangkat',         '06:30'),
+('jam_pulang',            '17:00'),
+('jam_berangkat_jumat',   '07:30'),  -- jam kerja Jumat
+('jam_pulang_jumat',      '13:00'),
+('jam_berangkat_sabtu',   '07:30'),  -- jam kerja Sabtu
+('jam_pulang_sabtu',      '13:00'),
+('toleransi_telat',       '10'),     -- menit
+('potongan_telat_menit',  '0'),      -- Rp per menit telat (0 = tidak dipotong)
+('tarif_lembur_jam',      '0'),      -- Rp per jam lewat jam pulang (0 = tidak dihitung)
+('sakit_dibayar',         '1'),      -- 1 = sakit tetap digaji (gaji bulanan)
+('jatah_cuti',            '12'),     -- hari cuti dibayar per tahun
+('upah_libur',            '0');      -- Rp per hari masuk di hari Minggu/libur (0 = otomatis 1x upah harian)
+
+-- Data ART
+CREATE TABLE art (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nama VARCHAR(100) NOT NULL,
+  no_hp VARCHAR(20),
+  alamat VARCHAR(255),
+  tipe_gaji ENUM('harian','bulanan') NOT NULL DEFAULT 'bulanan',
+  gaji_pokok DECIMAL(12,0) NOT NULL DEFAULT 0,   -- per hari (harian) atau per bulan (bulanan)
+  tanggal_masuk DATE,
+  aktif TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- Penggajian (dibuat saat gaji diproses / dibayar)
+CREATE TABLE penggajian (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  art_id INT NOT NULL,
+  tahun SMALLINT NOT NULL,
+  bulan TINYINT NOT NULL,
+  hari_kerja INT NOT NULL,
+  hadir INT NOT NULL,
+  izin INT NOT NULL,
+  sakit INT NOT NULL,
+  alpa INT NOT NULL,
+  cuti INT NOT NULL DEFAULT 0,
+  masuk_libur INT NOT NULL DEFAULT 0,
+  menit_telat INT NOT NULL DEFAULT 0,
+  menit_lembur INT NOT NULL DEFAULT 0,
+  gaji_pokok DECIMAL(12,0) NOT NULL,
+  potongan_absen DECIMAL(12,0) NOT NULL DEFAULT 0,
+  potongan_telat DECIMAL(12,0) NOT NULL DEFAULT 0,
+  uang_lembur DECIMAL(12,0) NOT NULL DEFAULT 0,
+  uang_libur DECIMAL(12,0) NOT NULL DEFAULT 0,
+  total_bonus DECIMAL(12,0) NOT NULL DEFAULT 0,
+  total_bon DECIMAL(12,0) NOT NULL DEFAULT 0,
+  gaji_bersih DECIMAL(12,0) NOT NULL,
+  tanggal_bayar DATE NOT NULL,
+  catatan VARCHAR(255),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_periode (art_id, tahun, bulan),
+  FOREIGN KEY (art_id) REFERENCES art(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- Absensi harian
+CREATE TABLE absensi (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  art_id INT NOT NULL,
+  tanggal DATE NOT NULL,
+  status ENUM('hadir','izin','sakit','alpa','cuti') NOT NULL DEFAULT 'hadir',
+  jam_berangkat TIME NULL,
+  jam_pulang TIME NULL,
+  keterangan VARCHAR(255),
+  UNIQUE KEY uq_absen (art_id, tanggal),
+  FOREIGN KEY (art_id) REFERENCES art(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- Bon / kasbon (dipotong dari gaji, bisa dicicil)
+CREATE TABLE bon (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  art_id INT NOT NULL,
+  tanggal DATE NOT NULL,
+  jumlah DECIMAL(12,0) NOT NULL,
+  cicilan DECIMAL(12,0) NOT NULL DEFAULT 0,   -- potongan per bulan; 0 = langsung dipotong penuh
+  keterangan VARCHAR(255),
+  FOREIGN KEY (art_id) REFERENCES art(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- Pembayaran bon (satu baris per potongan gaji)
+CREATE TABLE bon_bayar (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  bon_id INT NOT NULL,
+  penggajian_id INT NOT NULL,
+  jumlah DECIMAL(12,0) NOT NULL,
+  sisa DECIMAL(12,0) NOT NULL,                -- sisa bon setelah potongan ini
+  FOREIGN KEY (bon_id) REFERENCES bon(id) ON DELETE CASCADE,
+  FOREIGN KEY (penggajian_id) REFERENCES penggajian(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- Bonus (ditambahkan ke gaji)
+CREATE TABLE bonus (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  art_id INT NOT NULL,
+  tanggal DATE NOT NULL,
+  jumlah DECIMAL(12,0) NOT NULL,
+  keterangan VARCHAR(255),
+  penggajian_id INT NULL,          -- terisi = sudah dibayarkan
+  FOREIGN KEY (art_id) REFERENCES art(id) ON DELETE CASCADE,
+  FOREIGN KEY (penggajian_id) REFERENCES penggajian(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- Hari libur nasional / cuti bersama (Minggu sudah otomatis libur)
+CREATE TABLE hari_libur (
+  tanggal DATE PRIMARY KEY,
+  keterangan VARCHAR(150) NOT NULL
+) ENGINE=InnoDB;

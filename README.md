@@ -1,1 +1,76 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éí×¿uN‹Z–‹­¦ëeŠw¬ÔŒ…©¤IPƒŠPÁ±¥­…Í¤A•¹…©¥…¸Í¥ÍÑ•¸IÕµ… Q…¹„()A!@€à€¬5åME0½5…É¥…€¡A<¤°	½½ÑÍÑÉ…À€Ô°MÝ••Ñ±•ÉÐÈ¸((ŒŒUÁÉ…‘”‘…É¤Ù•ÉÍ¤€Ä))¥­„‘…Ñ…‰…Í”±…µ„ÍÕ‘… ‰•É¥Í¤‘…Ñ„èÑ¥µÁ„Í•µÕ„™¥±”A!@€¡­•Õ…±¤½¹™¥œ¹Á¡Á€¤°)±½¥¸°±…±Ô‰Õ­„€¨©ÕÁÉ…‘”¹Á¡Á€¨¨‘…¸­±¥¬€¨©UÁÉ…‘”M•­…É…¹œ¨¨¸±Ñ•É¹…Ñ¥™¹å„°¥µÁ½ÉÐ)ÕÁÉ…‘•}ØÈ¹ÍÅ±€±•Ý…ÐÁ¡Á5å‘µ¥¸¸-•‘Õ…¹å„…µ…¸‘¥©…±…¹­…¸‰•É­…±¤µ­…±¤¸)%¹ÍÑ…±…Í¤‰…ÉÔÕ­ÕÀ‘…Ñ…‰…Í”¹ÍÅ±€¸((ŒŒ%¹ÍÑ…±…Í¤€¡a5A@€¼1…É…½¸¤(Ä¸M…±¥¸™½±‘•ÈÁ…åÉ½±°µ…ÉÑ€­”¡Ñ‘½Í€€¡a5A@¤…Ñ…ÔÝÝÝ€€¡1…É…½¸¤¸(È¸	Õ­„Á¡Á5å‘µ¥¸ƒŠH‰Õ…Ð‘…Ñ…‰…Í”Á…åÉ½±±}…ÉÑ€€¡½±±…Ñ¥½¸ÕÑ˜áµˆÑ}Õ¹¥½‘•}¥€¤ƒŠH(€€Á¥±¥ ‘…Ñ…‰…Í”¥ÑÔƒŠHÑ…ˆ€¨©%µÁ½ÉÐ¨¨ƒŠHÁ¥±¥ ‘…Ñ…‰…Í”¹ÍÅ±€ƒŠH¼¸(Ì¸M•ÍÕ…¥­…¸¹…µ„‘…Ñ…‰…Í”‘…¸ÕÍ•È½Á…ÍÍÝ½É5åME0‘¤½¹™¥œ¹Á¡Ã]½ÖÚ$z{-®éÜj×â¢£¢v¦’ö¶ö²(‰"†v¦’ö¶ö²;r†&’¶W&¦9r†&’Çö—¦–â’à¢6¶—BFWFF–&–"†&—6F–ÖF–¶âF’VævGW&â’à¢Ò¢¤†&–â¢£¢F&–b†&–â9r††&’†F—"²†&’7WF’’à¢ÒÖ7V²†&’Ö–ævwRöÆ–'W#¢²W‚†&’Æ–'W"W"†&’à¢Ò&öâF–6–6–Ã¢F—÷Föær6V&W6"6–6–ÆâF–'VÆâ6×’ÇVæ2à¢ÒVÖ&FÆâVævv¦–â†'W2F&’'VÆâFW&¶†—"†v"6—6&öâFWF&Væ"’à¢ÒFVÆC¢¦–¶&W&æv¶BÖVÆWvF’¦ÒFVfVÇB²FöÆW&ç6’ÂÖVæ—BFVÆBF–†—GVæp¢F&’¦ÒFVfVÇB9r÷FöævâW"ÖVæ—B†FVfVÇBÒF–F²F—÷Föær’à¢ÒÆVÖ'W#¢ÖVæ—B6WFVÆ‚¦ÒVÆærFVfVÇB9rF&–bW"¦Ò†FVfVÇB’à¢Ò&öâb&öçW2–ær&VÇVÒF—&÷6W22æBâ¶†—"'VÆâW&–öFR–·WBF–†—GVærà¢6WFVÆ‚F–&–"ÂFFFW&·Væ6“²ÖVÖ&FÆ¶âVævv¦–âÖVÖ'V¶¶VÖ&Æ’à 
+# Gaji ART â€” Aplikasi Penggajian Asisten Rumah Tangga
+
+PHP 8 + MySQL/MariaDB (PDO), Bootstrap 5, SweetAlert2.
+
+## Upgrade dari versi 1
+Jika database lama sudah berisi data: timpa semua file PHP (kecuali `config.php`),
+login, lalu buka **`upgrade.php`** dan klik **Upgrade Sekarang**. Alternatifnya, import
+`upgrade_v2.sql` lewat phpMyAdmin. Keduanya aman dijalankan berkali-kali.
+Instalasi baru cukup `database.sql`.
+
+## Instalasi (XAMPP / Laragon)
+1. Salin folder `payroll-art` ke `htdocs` (XAMPP) atau `www` (Laragon).
+2. Buka phpMyAdmin â†’ buat database `payroll_art` (collation `utf8mb4_unicode_ci`) â†’
+   pilih database itu â†’ tab **Import** â†’ pilih `database.sql` â†’ Go.
+3. Sesuaikan nama database dan user/password MySQL di `config.php` bila perlu.
+4. Buka `http://localhost/payroll-art/`
+5. Login: **admin / admin123**. Aplikasi langsung meminta password diganti di Pengaturan;
+   menu lain terbuka setelah password diganti.
+
+## Pindah ke hosting
+- Buat database lewat cPanel (namanya biasanya berawalan, mis. `u12345_payroll`), lalu import
+  `database.sql` seperti di atas dan isi `config.php` sesuai hosting.
+- Jangan unggah `chat.text` dan file `.sql` ke hosting. `.htaccess` sudah memblokir file
+  `.sql`, `.md`, `.text`, `.txt`, `.log`, `.bak` dan folder `inc/` dari browser, tapi hanya di
+  Apache / LiteSpeed (tidak berlaku di Nginx).
+- Pindahkan data dari Laragon lewat **Pengaturan â†’ Unduh backup**, lalu di hosting
+  **Pengaturan â†’ Pulihkan**. Akun dan password ikut pindah.
+- Butuh PHP 8.0+ dengan ekstensi GD (captcha) dan zip (ekspor Excel). Aktifkan HTTPS.
+
+## Fitur
+- **Data ART** â€” tipe gaji bulanan atau harian.
+- **Absensi harian** â€” status Hadir/Izin/Sakit/Alpa, jam berangkat & pulang
+  (default Seninâ€“Kamis **06:30 â€“ 17:00**, Jumat **07:30 â€“ 13:00**, Sabtu **07:30 â€“ 13:00**;
+  ketiganya diatur terpisah di Pengaturan), tombol "Semua Hadir", "1 Bulan Hadir", dan tombol jam "sekarang". **Hari Minggu otomatis libur** dan terkunci.
+- **Rekap absensi bulanan** per ART, termasuk menit telat & lembur, bisa dicetak.
+- **Bon / kasbon** â€” langsung dipotong penuh **atau dicicil per bulan**; sisa,
+  progres, dan riwayat potongan terlihat di menu Bon. Bon yang sudah mulai
+  dipotong hanya bisa diubah besar cicilan & keterangannya.
+- **Hari libur nasional** â€” atur tanggal merah/cuti bersama di menu Hari Libur;
+  tidak dihitung hari kerja sehingga tidak memotong gaji. Tombol **Isi otomatis** mengambil
+  daftar per tahun dari kalender Google "Hari Libur di Indonesia" (perlu internet; ada pratinjau
+  untuk memilih tanggal, yang sudah ada tidak ditimpa). Dashboard mengingatkan bila tahun ini kosong.
+- **Cuti** â€” status absensi "Cuti", dibayar, dengan jatah per tahun (default 12 hari).
+- **Masuk hari Minggu/libur** â€” tombol "Ada ART yang masuk" di halaman absensi;
+  dibayar upah hari libur (default 1Ã— upah harian, bisa diatur nominalnya).
+- **Bonus** â€” otomatis ditambahkan saat gaji diproses.
+- **Penggajian** â€” hitung, bayar (dikunci), batalkan, dan cetak **slip gaji**.
+- **Rekap gaji** (menu Rekap) â€” gaji bersih per ART per bulan dalam setahun, tanda bulan yang
+  belum dibayar, rincian semua pembayaran beserta total, bisa difilter per ART dan dicetak.
+- **Ekspor Excel (.xlsx)** â€” rekap gaji (2 sheet) dan rekap absensi; butuh ekstensi zip.
+- **Kirim slip lewat WhatsApp** â€” dari slip gaji / kartu penggajian (pakai No. HP ART bila diisi).
+- **Backup & pulihkan** (Pengaturan) â€” unduh semua data sebagai JSON; pemulihan hanya memasukkan
+  tabel/kolom yang dikenal, dalam satu transaksi, dan mengunduh backup data saat ini lebih dulu.
+- **Hapus ART aman** â€” ART yang sudah punya riwayat gaji hanya bisa dinonaktifkan/diaktifkan lagi.
+- **Lupa password** â€” pakai kode pemulihan sekali pakai yang dibuat di Pengaturan (disimpan sebagai hash).
+- **Login** â€” captcha gambar (perlu ekstensi GD) dan pilihan **simpan login 1 bulan**
+  (token di tabel `user_tokens`; dihapus saat Keluar, token perangkat lain dihapus saat ganti password).
+- **Keamanan CSRF** â€” semua aksi yang mengubah data (api.php, login, logout, upgrade) wajib POST dengan
+  token sesi (`csrf_valid()`), ditolak bila Origin / Sec-Fetch-Site dari situs lain; cookie sesi
+  `GAJIART_SESS` HttpOnly + SameSite=Lax; halaman tidak bisa dimuat di iframe situs lain.
+- **PWA** â€” bisa di-install sebagai aplikasi (ikon di layar utama, tampil tanpa bilah browser).
+  Service worker hanya aktif di **HTTPS** atau **localhost**; halaman & data selalu diambil dari server.
+
+## Aturan perhitungan
+- Hari kerja = Seninâ€“Sabtu dalam bulan, dikurangi hari libur nasional.
+- **Bulanan**: gaji pokok âˆ’ (gaji pokok Ã· hari kerja Ã— hari alpa/izin).
+  Sakit tetap dibayar (bisa dimatikan di Pengaturan).
+- **Harian**: tarif harian Ã— (hari hadir + hari cuti).
+- Masuk hari Minggu/libur: + upah hari libur per hari.
+- Bon dicicil: dipotong sebesar cicilan tiap bulan sampai lunas.
+- Pembatalan penggajian harus dari bulan terakhir (agar sisa bon tetap benar).
+- Telat: jika berangkat melewati jam default + toleransi, menit telat dihitung
+  dari jam default Ã— potongan per menit (default 0 = tidak dipotong).
+- Lembur: menit setelah jam pulang default Ã— tarif per jam (default 0).
+- Bon & bonus yang belum diproses s.d. akhir bulan periode ikut dihitung.
+  Setelah dibayar, data terkunci; membatalkan penggajian membuka kembali.

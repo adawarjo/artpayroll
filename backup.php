@@ -1,10 +1,12 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíÛ]Ó¢Ö¥¢ëiºÙbë5<?php
+<?php
 /** Unduh backup semua data sebagai JSON. Pemulihan lewat api.php (aksi backup_pulihkan). */
 require 'config.php';
 require_login();
 
 $out = ['app' => 'gaji-art', 'versi' => 1, 'dibuat' => date('c'), 'oleh' => $_SESSION['user']['nama'], 'tabel' => []];
-foreach (BACKUP_TABEL as $t) if (tabel_ada×{h‘éì¶»§q«^v”ÑSPÕ
-ˆ”“ÓH	ŠKO™™]Ú[
+foreach (BACKUP_TABEL as $t) if (tabel_ada($t)) $out['tabel'][$t] = db()->query("SELECT * FROM `$t`")->fetchAll();
 
-NÂ‚šXY\Š	ĞÛÛ[U\Nˆ\XØ][Û‹ÚœÛÛÈÚ\œÙ]]]‹N	ÊNÂšXY\Š	ĞÛÛ[Q\ÜÜÚ][Ûˆ]XÚY[Èš[[˜[YOH˜˜XÚİ\YØZšKX\IÈˆ]J	ÖK[KYR\ÉÊHˆ	ËšœÛÛˆ‰ÊNÂšXY\Š	ĞØXÚKPÛÛ›Ûˆ›Ë\İÜ™IÊNÂ™XÚÈœÛÛ—Ù[˜ÛÙJ	İ]”ÓÓ—Ô‘UWÔ’S•”ÓÓ—ÕS‘TĞĞTQÕS’PÓÑJNÂ
+header('Content-Type: application/json; charset=utf-8');
+header('Content-Disposition: attachment; filename="backup-gaji-art-' . date('Y-m-d-His') . '.json"');
+header('Cache-Control: no-store');
+echo json_encode($out, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);

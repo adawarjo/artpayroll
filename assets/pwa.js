@@ -1,4 +1,4 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíë¿¢Ö¥¢ëiºÙbë5// PWA: daftarkan service worker + tombol "Install" (.btn-install, tersembunyi sampai bisa dipakai)
+// PWA: daftarkan service worker + tombol "Install" (.btn-install, tersembunyi sampai bisa dipakai)
 (() => {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});   // hanya jalan di HTTPS / localhost
 
@@ -8,7 +8,15 @@ YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíë¿¢Ö¥¢ëiºÙbë5// PWA: daftarkan service worker + 
 
   const tampil = ya => tombol.forEach(b => b.classList.toggle('d-none', !ya));
   const iOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  let tunda = null;   // event befo×¿-¢G§²ÚîÆ­yÐilkan petunjuk "Tambah ke Layar Utama"
+  let tunda = null;   // event beforeinstallprompt yang ditahan sampai tombol diklik
+
+  // Chrome / Edge / Android: browser memberi tahu aplikasi bisa di-install
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); tunda = e; tampil(true); });
+  window.addEventListener('appinstalled', () => {
+    tunda = null; tampil(false);
+    if (window.Swal) Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'Aplikasi terpasang', timer: 2500, showConfirmButton: false });
+  });
+  // Safari iOS tidak punya dialog install: tombol menampilkan petunjuk "Tambah ke Layar Utama"
   if (iOS) tampil(true);
 
   tombol.forEach(b => b.addEventListener('click', async () => {

@@ -1,1 +1,99 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éí×Ï8N‹Z–‹­¦ëeŠw¬ÔðýÁ¡À(¼¨¨(€¨UÁÉ…‘”‘…Ñ…‰…Í”­”Ù•ÉÍ¤Ñ•É‰…ÉÔ¸(€¨µ…¸‘¥©…±…¹­…¸‰•É­…±¤µ­…±¤è¡…¹å„‰…¥…¸å…¹œ‰•±Õ´…‘„å…¹œ‘¥Ñ…µ‰…¡­…¸¸(€¨¼)É•ÅÕ¥É”€½¹™¥œ¹Á¡Àœì)É•ÅÕ¥É•}±½¥¸ ¤ì((‘Á‘¼€ô‘ˆ ¤ì(‘­½±½µ‘„€ô™Õ¹Ñ¥½¸€¡ÍÑÉ¥¹œ€‘Ð°ÍÑÉ¥¹œ€‘Œ¤ÕÍ”€ ‘Á‘¼¤è‰½½°ì(€€€€‘ÍÐ€ô€‘Á‘¼´ùÁÉ•Á…É” M1P=U9P ¨¤I=4¥¹™½Éµ…Ñ¥½¹}Í¡•µ„¹=1U59L]!IQ	1}M!5õQ	M ¤9Q	1}95ôü9=1U59}95ôüœ¤ì(€€€€‘ÍÐ´ù•á•ÕÑ”¡l‘Ð°€‘t¤ì(€€€É•ÑÕÉ¸€¡‰½½°¤‘ÍÐ´ù™•Ñ¡½±Õµ¸ ¤ì)ôì(‘Ñ…‰•±‘„€ô™Õ¹Ñ¥½¸€¡ÍÑÉ¥¹œ€‘Ð¤ÕÍ”€ ‘Á‘¼¤è‰½½°ì(€€€€‘ÍÐ€ô€‘Á‘¼´ùÁÉ•Á…É” M1P=U9P ¨¤I=4¥¹™½Éµ…Ñ¥½¹}Í¡•µ„¹Q	1L]!IQ	1}M!5õQ	M ¤9Q	1}95ôüœ¤ì(€€€€‘ÍÐ´ù•á•ÕÑ”¡l‘Ñt¤ì(€€€É•ÑÕÉ¸€¡‰½½°¤‘ÍÐ´ù™•Ñ¡½±Õµ¸ ¤ì)ôì((‘±½œ€ômtì(‘©…±…¸€ô™Õ¹Ñ¥½¸€¡ÍÑÉ¥¹œ€‘©Õ‘Õ°°‰½½°€‘ÍÕ‘‡]üâÚ$z{-®éÜj×—b6Æ73Ò&ÆW'BÆW'B×7V66W72#ãÆ’6Æ73Ò&&’&’Ö6†V6²Ö6—&6ÆR#ãÂö“âFF&6R7VF‚fW'6’FW&&'Râ6V×Vf—GW"6–F—¶’ãÂöF—cà¢Æ‡&VcÒ&v¦’ç‡"6Æ73Ò&'Fâ'Fâ×7V66W72#ãÆ’6Æ73Ò&&’&’×vÆÆWC"#ãÂö“â¶RVævv¦–ãÂöà¢Ã÷‡VÇ6S¢óà¢ÆF—b6Æ73Ò&ÆW'BÆW'B×v&æ–ær#ä&v–â–ær&VÇVÒF¢Æ#ãÃóÒR†–×ÆöFR‚rÂrÂG6—6’’óãÂö#âà¢¶Æ–²FöÖ&öÂF’&v‚âFFÆÖF–F²F–†W2ÂFâ&÷6W2–æ’ÖâF—VÆærãÂöF—cà¢Æf÷&ÒÖWF†öCÒ'÷7B"öç7V&Ö—CÒ'F†—2çVW'•6VÆV7F÷"‚v'WGFöâr’æF—6&ÆVC×G'VR#à¢Æ–çWBG—SÒ&†–FFVâ"æÖSÒ&77&b"fÇVSÒ#ÃóÒ77&e÷Fö¶Vâ‚’óâ#à¢Æ'WGFöâ6Æ73Ò&'Fâ'Fâ×&–Ö'’#ãÆ’6Æ73Ò&&’&’Ö'&÷r×WÖ6—&6ÆR#ãÂö“âWw&FR6V¶&æsÂö'WGFöãà¢Âöf÷&Óà¢Ã÷‡VæF–c²óà£ÂöF—cà£Ã÷‡&WV—&Rv–æ2öfö÷FW"ç‡s²óà
+<?php
+/**
+ * Upgrade database ke versi terbaru.
+ * Aman dijalankan berkali-kali: hanya bagian yang belum ada yang ditambahkan.
+ */
+require 'config.php';
+require_login();
+
+$pdo = db();
+$kolomAda = function (string $t, string $c) use ($pdo): bool {
+    $st = $pdo->prepare('SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=? AND COLUMN_NAME=?');
+    $st->execute([$t, $c]);
+    return (bool)$st->fetchColumn();
+};
+$tabelAda = function (string $t) use ($pdo): bool {
+    $st = $pdo->prepare('SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=?');
+    $st->execute([$t]);
+    return (bool)$st->fetchColumn();
+};
+
+$log = [];
+$jalan = function (string $judul, bool $sudah, callable $aksi) use (&$log) {
+    if ($sudah) { $log[] = ['secondary', $judul, 'sudah ada']; return; }
+    try { $aksi(); $log[] = ['success', $judul, 'ditambahkan']; }
+    catch (Throwable $e) { $log[] = ['danger', $judul, $e->getMessage()]; }
+};
+
+if (csrf_valid()) {
+    // Jam Jumat & Sabtu tidak perlu diisi di sini: tanpa baris di pengaturan otomatis 07:30â€“13:00 (lihat jam_hari())
+    $pdo->exec("INSERT IGNORE INTO pengaturan (kunci, nilai) VALUES ('jatah_cuti','12'), ('upah_libur','0')");
+    $log[] = ['success', 'Pengaturan jatah cuti & upah libur', 'dicek'];
+
+    $enum = $pdo->query("SELECT COLUMN_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='absensi' AND COLUMN_NAME='status'")->fetchColumn();
+    $jalan("Status absensi 'cuti'", strpos((string)$enum, "'cuti'") !== false, fn() =>
+        $pdo->exec("ALTER TABLE absensi MODIFY status ENUM('hadir','izin','sakit','alpa','cuti') NOT NULL DEFAULT 'hadir'"));
+
+    $jalan('Kolom penggajian.cuti', $kolomAda('penggajian', 'cuti'), fn() =>
+        $pdo->exec('ALTER TABLE penggajian ADD cuti INT NOT NULL DEFAULT 0 AFTER alpa'));
+    $jalan('Kolom penggajian.masuk_libur', $kolomAda('penggajian', 'masuk_libur'), fn() =>
+        $pdo->exec('ALTER TABLE penggajian ADD masuk_libur INT NOT NULL DEFAULT 0 AFTER cuti'));
+    $jalan('Kolom penggajian.uang_libur', $kolomAda('penggajian', 'uang_libur'), fn() =>
+        $pdo->exec('ALTER TABLE penggajian ADD uang_libur DECIMAL(12,0) NOT NULL DEFAULT 0 AFTER uang_lembur'));
+
+    $jalan('Tabel hari_libur', $tabelAda('hari_libur'), fn() =>
+        $pdo->exec('CREATE TABLE hari_libur (tanggal DATE PRIMARY KEY, keterangan VARCHAR(150) NOT NULL) ENGINE=InnoDB'));
+
+    $jalan('Tabel user_tokens (simpan login)', $tabelAda('user_tokens'), fn() => $pdo->exec('CREATE TABLE user_tokens (
+        id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, selector CHAR(24) NOT NULL UNIQUE,
+        validator_hash CHAR(64) NOT NULL, expires DATETIME NOT NULL,
+        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE) ENGINE=InnoDB'));
+
+    $jalan('Kolom bon.cicilan', $kolomAda('bon', 'cicilan'), fn() =>
+        $pdo->exec('ALTER TABLE bon ADD cicilan DECIMAL(12,0) NOT NULL DEFAULT 0 AFTER jumlah'));
+    $jalan('Tabel bon_bayar', $tabelAda('bon_bayar'), fn() => $pdo->exec('CREATE TABLE bon_bayar (
+        id INT AUTO_INCREMENT PRIMARY KEY, bon_id INT NOT NULL, penggajian_id INT NOT NULL,
+        jumlah DECIMAL(12,0) NOT NULL, sisa DECIMAL(12,0) NOT NULL,
+        FOREIGN KEY (bon_id) REFERENCES bon(id) ON DELETE CASCADE,
+        FOREIGN KEY (penggajian_id) REFERENCES penggajian(id) ON DELETE CASCADE) ENGINE=InnoDB'));
+
+    // Bon lama (v1) yang sudah dipotong -> pindahkan ke bon_bayar, lalu hapus kolom lama
+    $jalan('Pindah data bon lama', !$kolomAda('bon', 'penggajian_id'), function () use ($pdo) {
+        $pdo->exec('INSERT INTO bon_bayar (bon_id, penggajian_id, jumlah, sisa)
+            SELECT b.id, b.penggajian_id, b.jumlah, 0 FROM bon b
+            WHERE b.penggajian_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM bon_bayar x WHERE x.bon_id=b.id)');
+        $fks = $pdo->query("SELECT CONSTRAINT_NAME FROM information_schema.KEY_COLUMN_USAGE
+            WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='bon' AND COLUMN_NAME='penggajian_id' AND REFERENCED_TABLE_NAME IS NOT NULL")->fetchAll(PDO::FETCH_COLUMN);
+        foreach ($fks as $fk) $pdo->exec("ALTER TABLE bon DROP FOREIGN KEY `$fk`");
+        $pdo->exec('ALTER TABLE bon DROP COLUMN penggajian_id');
+    });
+
+    unset($_SESSION['skema_ok']);
+}
+$sisa = cek_skema();
+
+require 'inc/header.php';
+?>
+<div class="mx-auto" style="max-width:640px">
+  <h4 class="mb-3"><i class="bi bi-database-gear"></i> Upgrade Database</h4>
+  <?php if ($log): ?>
+    <div class="card mb-3"><ul class="list-group list-group-flush">
+      <?php foreach ($log as [$cls, $judul, $ket]): ?>
+        <li class="list-group-item d-flex justify-content-between"><span><?= e($judul) ?></span><span class="badge text-bg-<?= $cls ?>"><?= e($ket) ?></span></li>
+      <?php endforeach; ?>
+    </ul></div>
+  <?php endif; ?>
+
+  <?php if (!$sisa): ?>
+    <div class="alert alert-success"><i class="bi bi-check-circle"></i> Database sudah versi terbaru. Semua fitur siap dipakai.</div>
+    <a href="gaji.php" class="btn btn-success"><i class="bi bi-wallet2"></i> Ke Penggajian</a>
+  <?php else: ?>
+    <div class="alert alert-warning">Bagian yang belum ada: <b><?= e(implode(', ', $sisa)) ?></b>.
+      Klik tombol di bawah. Data lama tidak dihapus, dan proses ini aman diulang.</div>
+    <form method="post" onsubmit="this.querySelector('button').disabled=true">
+      <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
+      <button class="btn btn-primary"><i class="bi bi-arrow-up-circle"></i> Upgrade Sekarang</button>
+    </form>
+  <?php endif; ?>
+</div>
+<?php require 'inc/footer.php'; ?>

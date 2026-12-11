@@ -1,1 +1,60 @@
-Yªηx-®ιάjΧΆλiΊΪ+§j[h‘ιάΆινΧ]ϊN‹Z–‹­¦λew¬Τ΄΄€τττττττττττττττττττττττττττττττττττττττττττττττττττττττττ(΄΄€UAI­”ΨΘ€΅‰½Έ¥¥±…Έ°΅…Ι¤±¥‰ΥΘ°ΥΡ¤°µ…ΝΥ¬΅…Ι¤±¥‰ΥΘ¤(΄΄€IQI5U θ±½¥Έ­”…Α±¥­…Ν¤±…±Τ‰Υ­„€ΥΑΙ…‘”ΉΑ΅ΐ€€΄ψ­±¥¬€‰UΑΙ…‘”M•­…Ι…ΉΈ(΄΄(΄΄€¥±”¥Ή¤Ω•ΙΝ¤Α΅Α5ε‘µ¥ΈΈ58%)19-8	I-1$µ-1$θ(΄΄€‰…¥…Έε…ΉΝΥ‘… …‘„½Ρ½µ…Ρ¥Μ‘¥±•έ…Ρ¤€΅Ρ¥‘…¬…‘„•ΙΙ½Θ€‰ΥΑ±¥…Ρ”½±ΥµΈ¤Έ(΄΄€A¥±¥ ‘…Ρ…‰…Ν”…Α±¥­…Ν¤‘¤Α΅Α5ε‘µ¥Έ‘Υ±Τ°‰…ΙΤ%µΑ½ΙΠ™¥±”¥Ή¤Έ(΄΄€τττττττττττττττττττττττττττττττττττττττττττττττττττττττττ()%9MIP%9=I%9Q<Α•Ή…ΡΥΙ…Έ€΅­ΥΉ¤°Ή¥±…¤¤Y1UL€ ©…Ρ…΅}ΥΡ¤°ΔΘ¤°€ ΥΑ…΅}±¥‰ΥΘ°ΐ¤μ()1QHQ	1…‰Ν•ΉΝ¤5=%dΝΡ…ΡΥΜ9U4 ΅…‘¥Θ°¥ι¥Έ°Ν…­¥Π°…±Α„°ΥΡ¤¤9=P9U10U1P€΅…‘¥Θμ((΄΄-½±½΄‰…ΙΤΑ•Ή…©¥…Έ€΅΅…Ήε„©¥­„‰•±Υ΄…‘„¤)MPΔ€χ­ϊ¶‰ΛkΊwµηI½Ή}‰…ε…Θ€΅‰½Ή}¥°Α•Ή…©¥…Ή}¥°©Υµ±… °Ν¥Ν„¤(€M1PΉ¥°ΉΑ•Ή…©¥…Ή}¥°Ή©Υµ±… °€ΐI=4‰½Έ(€]!IΉΑ•Ή…©¥…Ή}¥%L9=P9U1099=Pa%MQL€΅M1P€ΔI=4‰½Ή}‰…ε…Θΰ]!IΰΉ‰½Ή}¥υΉ¥¤°€<€ΐ¤μ)AIAIΜI=4ΔμaUQΜμ11=QAIAIΜμ()MP™¬€τ€΅M1P=9MQI%9Q}95I=4¥Ή™½Ιµ…Ρ¥½Ή}Ν΅•µ„Ή-e}=1U59}UM]!IQ	1}M!5υQ	M ¤(€9Q	1}95τ‰½Έ9=1U59}95τΑ•Ή…©¥…Ή}¥9II9}Q	1}95%L9=P9U101%5%P€Δ¤μ)MPΔ€τ%΅™¬%L9=P9U10°=9P 1QHQ	1‰½ΈI=@=I%8-d€°™¬°€€¤°€<€ΐ¤μ)AIAIΜI=4ΔμaUQΜμ11=QAIAIΜμ()MPΔ€τ%΅…‘„ψΐ°€1QHQ	1‰½ΈI=@=1U58Α•Ή…©¥…Ή}¥°€<€ΐ¤μ)AIAIΜI=4ΔμaUQΜμ11=QAIAIΜμ(
+-- =========================================================
+--  UPGRADE ke v2 (bon cicilan, hari libur, cuti, masuk hari libur)
+--  CARA TERMUDAH: login ke aplikasi lalu buka  upgrade.php  -> klik "Upgrade Sekarang".
+--
+--  File ini versi phpMyAdmin. AMAN DIJALANKAN BERKALI-KALI:
+--  bagian yang sudah ada otomatis dilewati (tidak ada error "Duplicate column").
+--  Pilih database aplikasi di phpMyAdmin dulu, baru Import file ini.
+-- =========================================================
+
+INSERT IGNORE INTO pengaturan (kunci, nilai) VALUES ('jatah_cuti','12'), ('upah_libur','0');
+
+ALTER TABLE absensi MODIFY status ENUM('hadir','izin','sakit','alpa','cuti') NOT NULL DEFAULT 'hadir';
+
+-- Kolom baru penggajian (hanya jika belum ada)
+SET @q = IF((SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='penggajian' AND COLUMN_NAME='cuti')=0,
+  'ALTER TABLE penggajian ADD cuti INT NOT NULL DEFAULT 0 AFTER alpa', 'DO 0');
+PREPARE s FROM @q; EXECUTE s; DEALLOCATE PREPARE s;
+
+SET @q = IF((SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='penggajian' AND COLUMN_NAME='masuk_libur')=0,
+  'ALTER TABLE penggajian ADD masuk_libur INT NOT NULL DEFAULT 0 AFTER cuti', 'DO 0');
+PREPARE s FROM @q; EXECUTE s; DEALLOCATE PREPARE s;
+
+SET @q = IF((SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='penggajian' AND COLUMN_NAME='uang_libur')=0,
+  'ALTER TABLE penggajian ADD uang_libur DECIMAL(12,0) NOT NULL DEFAULT 0 AFTER uang_lembur', 'DO 0');
+PREPARE s FROM @q; EXECUTE s; DEALLOCATE PREPARE s;
+
+CREATE TABLE IF NOT EXISTS hari_libur (
+  tanggal DATE PRIMARY KEY,
+  keterangan VARCHAR(150) NOT NULL
+) ENGINE=InnoDB;
+
+-- Bon cicilan
+SET @q = IF((SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='bon' AND COLUMN_NAME='cicilan')=0,
+  'ALTER TABLE bon ADD cicilan DECIMAL(12,0) NOT NULL DEFAULT 0 AFTER jumlah', 'DO 0');
+PREPARE s FROM @q; EXECUTE s; DEALLOCATE PREPARE s;
+
+CREATE TABLE IF NOT EXISTS bon_bayar (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  bon_id INT NOT NULL,
+  penggajian_id INT NOT NULL,
+  jumlah DECIMAL(12,0) NOT NULL,
+  sisa DECIMAL(12,0) NOT NULL,
+  FOREIGN KEY (bon_id) REFERENCES bon(id) ON DELETE CASCADE,
+  FOREIGN KEY (penggajian_id) REFERENCES penggajian(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- Bon lama (v1) yang sudah dipotong -> bon_bayar, lalu hapus kolom lama bon.penggajian_id
+SET @ada = (SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='bon' AND COLUMN_NAME='penggajian_id');
+SET @q = IF(@ada>0, 'INSERT INTO bon_bayar (bon_id, penggajian_id, jumlah, sisa)
+  SELECT b.id, b.penggajian_id, b.jumlah, 0 FROM bon b
+  WHERE b.penggajian_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM bon_bayar x WHERE x.bon_id=b.id)', 'DO 0');
+PREPARE s FROM @q; EXECUTE s; DEALLOCATE PREPARE s;
+
+SET @fk = (SELECT CONSTRAINT_NAME FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA=DATABASE()
+  AND TABLE_NAME='bon' AND COLUMN_NAME='penggajian_id' AND REFERENCED_TABLE_NAME IS NOT NULL LIMIT 1);
+SET @q = IF(@fk IS NOT NULL, CONCAT('ALTER TABLE bon DROP FOREIGN KEY `', @fk, '`'), 'DO 0');
+PREPARE s FROM @q; EXECUTE s; DEALLOCATE PREPARE s;
+
+SET @q = IF(@ada>0, 'ALTER TABLE bon DROP COLUMN penggajian_id', 'DO 0');
+PREPARE s FROM @q; EXECUTE s; DEALLOCATE PREPARE s;

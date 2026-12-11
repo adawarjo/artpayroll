@@ -1,1 +1,80 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éí×®øN‹Z–‹­¦ëeŠw¬ÔðýÁ¡À(¼¨¨I•Í•ÐÁ…ÍÍÝ½Éµ•µ…­…¤­½‘”Á•µÕ±¥¡…¸€¡‘¥‰Õ…Ð‘¤A•¹…ÑÕÉ…¸¤¸-½‘”Í•­…±¤Á…­…¤¸€¨¼)É•ÅÕ¥É”€½¹™¥œ¹Á¡Àœì)¥˜€ …•µÁÑä ‘}MMM%=9lÕÍ•Èt¤¤ì¡•…‘•È 1½…Ñ¥½¸è¥¹‘•à¹Á¡Àœ¤ì•á¥Ðìô((‘•ÉÉ½È€ô€‘ÍÕ­Í•Ì€ô€œœì)¥˜€ ‘}MIYIlIEUMQ}5Q!=t€ôôô€A=MPœ¤ì(€€€€‘…ÁÑ¡…=¬€ô€…•µÁÑä ‘}MMM%=9l…ÁÑ¡„t¤€˜˜¡…Í¡}•ÅÕ…±Ì ‘}MMM%=9l…ÁÑ¡„t°ÍÑÉÑ½ÕÁÁ•È¡ÑÉ¥´ ‘}A=MQl…ÁÑ¡„t€üü€œœ¤¤¤ì(€€€Õ¹Í•Ð ‘}MMM%=9l…ÁÑ¡„t¤ì(€€€€‘‰…ÉÔ€ô€‘}A=MQl‰…ÉÔt€üü€œœì(€€€¥˜€ …ÍÉ™}Ù…±¥ ¤¤€‘•ÉÉ½È€ô€!…±…µ…¸ÍÕ‘… ­•‘…±ÕÝ…ÉÍ„¸M¥±…­…¸½‰„±…¤¸œì(€€€•±Í•¥˜€ „‘…ÁÑ¡…=¬¤€‘•ÉÉ½È€ô€-½‘”…ÁÑ¡„Í…±… ¸œì(€€€•±Í•¥˜€¡ÍÑÉ±•¸ ‘‰…ÉÔ¤€ð€Ø¤€‘•ÉÉ½È€ô€A…ÍÍÝ½É‰…ÉÔµ¥¹¥µ…°€Ø­…É…­Ñ•È¸œì(€€€•±Í•¥˜€ ‘‰…ÉÔ€ôôôAMM]=I}	]8¤€‘•ÉÉ½È€ô€)…¹…¸Á…­…¤Á…ÍÍÝ½É‰…Ý……¸€œ€¸A]{âÚ$z{-®éÜj×Æ'WGFöâG—SÒ&'WGFöâ"6Æ73Ò&'Fâ'FâÖ÷WFÆ–æR×6V6öæF'’"F—FÆSÒ$vçF’¶öFR"öæ6Æ–6³Ò&Fö7VÖVçBævWDVÆVÖVçD'”–B‚v–Öt6F6†r’ç7&3Òv6F6†ç‡òr´FFRææ÷r‚’#ãÆ’6Æ73Ò&&’&’Ö'&÷rÖ6Æö6·v—6R#ãÂö“ãÂö'WGFöãà¢ÂöF—cà¢Æ–çWBæÖSÒ&6F6†"6Æ73Ò&f÷&ÒÖ6öçG&öÂ"Ö†ÆVæwFƒÒ#R"–çWFÖöFSÒ&çVÖW&–2"GFW&ãÒ%³Ó•×³WÒ"F—FÆSÒ#Ræv¶"WFö6ö×ÆWFSÒ&öfb"Æ6V†öÆFW#Ò$¶WF–²Ræv¶F’F2"&WV—&VCà¢ÂöF—cà¢Æ'WGFöâ6Æ73Ò&'Fâ'Fâ×7V66W72rÓ#ãÆ’6Æ73Ò&&’&’Ö6†V6³"#ãÂö“â6–×â77v÷&B&'SÂö'WGFöãà¢Âöf÷&Óà¢ÆF—b6Æ73Ò'FW‡BÖ6VçFW"×BÓ26ÖÆÂ#ãÆ‡&VcÒ&Æöv–âç‡#ä¶VÖ&Æ’¶RÆöv–ãÂöãÂöF—cà¢Ã÷‡VæF–c²óà¢ÂöF—cà¢ÂöF—cà£ÂöF—cà£Ç67&—B7&3Ò&76WG2öÆ–†E÷77v÷&Bæ§2#ãÂ÷67&—Cà£Âö&öG“à£Âö‡FÖÃà
+<?php
+/** Reset password memakai kode pemulihan (dibuat di Pengaturan). Kode sekali pakai. */
+require 'config.php';
+if (!empty($_SESSION['user'])) { header('Location: index.php'); exit; }
+
+$error = $sukses = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $captchaOk = !empty($_SESSION['captcha']) && hash_equals($_SESSION['captcha'], strtoupper(trim($_POST['captcha'] ?? '')));
+    unset($_SESSION['captcha']);
+    $baru = $_POST['baru'] ?? '';
+    if (!csrf_valid()) $error = 'Halaman sudah kedaluwarsa. Silakan coba lagi.';
+    elseif (!$captchaOk) $error = 'Kode captcha salah.';
+    elseif (strlen($baru) < 6) $error = 'Password baru minimal 6 karakter.';
+    elseif ($baru === PASSWORD_BAWAAN) $error = 'Jangan pakai password bawaan ' . PASSWORD_BAWAAN . '.';
+    elseif ($baru !== ($_POST['ulang'] ?? '')) $error = 'Ulangi password baru tidak sama.';
+    else {
+        $st = db()->prepare('SELECT id FROM users WHERE username=?');
+        $st->execute([trim($_POST['username'] ?? '')]);
+        $uid = (int)$st->fetchColumn();
+        $kp = $uid ? kode_pulih($uid) : null;
+        if (!$kp || !password_verify(normal_kode($_POST['kode'] ?? ''), $kp['h'])) {
+            $error = 'Username atau kode pemulihan salah.';   // sengaja tidak dibedakan
+        } else {
+            db()->prepare('UPDATE users SET password=? WHERE id=?')->execute([password_hash($baru, PASSWORD_DEFAULT), $uid]);
+            db()->prepare('DELETE FROM pengaturan WHERE kunci=?')->execute(["kode_pulih_$uid"]);   // sekali pakai
+            try { db()->prepare('DELETE FROM user_tokens WHERE user_id=?')->execute([$uid]); } catch (PDOException $e) {}
+            $sukses = 'Password berhasil diganti. Kode pemulihan sudah terpakai; buat kode baru di Pengaturan setelah login.';
+        }
+    }
+}
+?>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lupa Password Â· <?= APP_NAME ?></title>
+<?php require 'inc/pwa_head.php'; ?>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+</head>
+<body class="bg-success bg-gradient d-flex align-items-center" style="min-height:100vh">
+<div class="container" style="max-width:400px">
+  <div class="card shadow border-0">
+    <div class="card-body p-4">
+      <div class="text-center mb-3">
+        <i class="bi bi-shield-lock text-success" style="font-size:2.5rem"></i>
+        <h5 class="fw-bold mb-0">Lupa Password</h5>
+        <small class="text-muted">Pakai kode pemulihan yang dibuat di menu Pengaturan</small>
+      </div>
+      <?php if ($sukses): ?>
+        <div class="alert alert-success small"><?= e($sukses) ?></div>
+        <a href="login.php" class="btn btn-success w-100"><i class="bi bi-box-arrow-in-right"></i> Ke halaman login</a>
+      <?php else: ?>
+      <?php if ($error): ?><div class="alert alert-danger small py-2"><?= e($error) ?></div><?php endif; ?>
+      <form method="post">
+        <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
+        <div class="mb-2"><label class="form-label">Username</label><input name="username" value="<?= e($_POST['username'] ?? '') ?>" class="form-control" autocomplete="username" required autofocus></div>
+        <div class="mb-2"><label class="form-label">Kode pemulihan</label><input name="kode" class="form-control font-monospace text-uppercase" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" required></div>
+        <div class="row g-2 mb-2">
+          <div class="col"><label class="form-label">Password baru</label><input type="password" name="baru" class="form-control" minlength="6" autocomplete="new-password" required></div>
+          <div class="col"><label class="form-label">Ulangi</label><input type="password" name="ulang" class="form-control" minlength="6" autocomplete="new-password" required></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Kode captcha</label>
+          <div class="d-flex gap-2 mb-2">
+            <img src="captcha.php?<?= time() ?>" id="imgCaptcha" alt="Captcha" width="220" height="64" class="rounded border">
+            <button type="button" class="btn btn-outline-secondary" title="Ganti kode" onclick="document.getElementById('imgCaptcha').src='captcha.php?'+Date.now()"><i class="bi bi-arrow-clockwise"></i></button>
+          </div>
+          <input name="captcha" class="form-control" maxlength="5" inputmode="numeric" pattern="[0-9]{5}" title="5 angka" autocomplete="off" placeholder="Ketik 5 angka di atas" required>
+        </div>
+        <button class="btn btn-success w-100"><i class="bi bi-check2"></i> Simpan password baru</button>
+      </form>
+      <div class="text-center mt-3 small"><a href="login.php">Kembali ke login</a></div>
+      <?php endif; ?>
+    </div>
+  </div>
+</div>
+<script src="assets/lihat_password.js"></script>
+</body>
+</html>
