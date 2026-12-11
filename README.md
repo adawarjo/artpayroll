@@ -1,26 +1,1 @@
-# Gaji ART â€” Aplikasi Penggajian Asisten Rumah Tangga
-
-PHP 8 + MySQL/MariaDB (PDO), Bootstrap 5, dan PWA.
-
-## Instalasi XAMPP / Laragon
-1. Salin folder ke `htdocs/artpayroll` atau `www/artpayroll`.
-2. Buat database `payroll_art` (utf8mb4_unicode_ci) lalu import `database.sql`.
-3. Salin `config.example.php` menjadi `config.php` dan sesuaikan kredensial.
-4. Buka `http://localhost/artpayroll/`.
-5. Login awal **admin / admin123**, lalu segera ganti password.
-
-## Instalasi cPanel
-Buat database dan user di cPanel, berikan hak akses penuh, import `database.sql`, upload file aplikasi, buat `config.php` dari `config.example.php`, lalu aktifkan HTTPS. Memerlukan PHP 8.0+ dan PDO MySQL.
-
-## Fitur
-- Dashboard ringkasan ART, absensi, pengeluaran gaji, dan sisa bon.
-- Data ART bulanan/harian dan status aktif.
-- Absensi harian: Hadir, Izin, Sakit, Alpa, Cuti.
-- Bon/kasbon dengan cicilan bulanan dan sisa saldo.
-- Proses penggajian bulanan, pembayaran, dan slip siap cetak.
-- Ubah password administrator dan PWA dasar.
-
-## Perhitungan versi 1.0
-Hari kerja Seninâ€“Sabtu (belum termasuk kalender hari libur). Gaji bulanan dikurangi proporsional atas Izin/Alpa; Sakit dan Cuti dibayar. Gaji harian dihitung dari Hadir, Sakit, dan Cuti. Bon dipotong sesuai cicilan hingga saldo habis, dibatasi agar gaji bersih tidak negatif. Snapshot payroll tersimpan saat diproses.
-
-**Penting:** verifikasi rumus dan kebijakan cuti/sakit/lembur sebelum dipakai untuk pembayaran aktual. Proses penggajian periode hanya sekali; pada versi awal belum tersedia pembatalan payroll/refund cicilan otomatis. Backup database secara berkala.
+YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éí×¿uN‹Z–‹­¦ëeŠw¬ÔŒ…©¤IPƒŠPÁ±¥­…Í¤A•¹…©¥…¸Í¥ÍÑ•¸IÕµ… Q…¹„()A!@€à€¬5åME0½5…É¥…€¡A<¤°	½½ÑÍÑÉ…À€Ô°Mİ••Ñ±•ÉĞÈ¸((ŒŒUÁÉ…‘”‘…É¤Ù•ÉÍ¤€Ä))¥­„‘…Ñ…‰…Í”±…µ„ÍÕ‘… ‰•É¥Í¤‘…Ñ„èÑ¥µÁ„Í•µÕ„™¥±”A!@€¡­•Õ…±¤½¹™¥œ¹Á¡Á€¤°)±½¥¸°±…±Ô‰Õ­„€¨©ÕÁÉ…‘”¹Á¡Á€¨¨‘…¸­±¥¬€¨©UÁÉ…‘”M•­…É…¹œ¨¨¸±Ñ•É¹…Ñ¥™¹å„°¥µÁ½ÉĞ)ÕÁÉ…‘•}ØÈ¹ÍÅ±€±•İ…ĞÁ¡Á5å‘µ¥¸¸-•‘Õ…¹å„…µ…¸‘¥©…±…¹­…¸‰•É­…±¤µ­…±¤¸)%¹ÍÑ…±…Í¤‰…ÉÔÕ­ÕÀ‘…Ñ…‰…Í”¹ÍÅ±€¸((ŒŒ%¹ÍÑ…±…Í¤€¡a5A@€¼1…É…½¸¤(Ä¸M…±¥¸™½±‘•ÈÁ…åÉ½±°µ…ÉÑ€­”¡Ñ‘½Í€€¡a5A@¤…Ñ…Ôİİİ€€¡1…É…½¸¤¸(È¸	Õ­„Á¡Á5å‘µ¥¸ƒŠH‰Õ…Ğ‘…Ñ…‰…Í”Á…åÉ½±±}…ÉÑ€€¡½±±…Ñ¥½¸ÕÑ˜áµˆÑ}Õ¹¥½‘•}¥€¤ƒŠH(€€Á¥±¥ ‘…Ñ…‰…Í”¥ÑÔƒŠHÑ…ˆ€¨©%µÁ½ÉĞ¨¨ƒŠHÁ¥±¥ ‘…Ñ…‰…Í”¹ÍÅ±€ƒŠH¼¸(Ì¸M•ÍÕ…¥­…¸¹…µ„‘…Ñ…‰…Í”‘…¸ÕÍ•È½Á…ÍÍİ½É5åME0‘¤½¹™¥œ¹Á¡Ã]½ÖÚ$z{-®éÜj×â¢£¢v¦’ö¶ö²(‰"†v¦’ö¶ö²;r†&’¶W&¦9r†&’Çö—¦–â’à¢6¶—BFWFF–&–"†&—6F–ÖF–¶âF’VævGW&â’à¢Ò¢¤†&–â¢£¢F&–b†&–â9r††&’†F—"²†&’7WF’’à¢ÒÖ7V²†&’Ö–ævwRöÆ–'W#¢²W‚†&’Æ–'W"W"†&’à¢Ò&öâF–6–6–Ã¢F—÷Föær6V&W6"6–6–ÆâF–'VÆâ6×’ÇVæ2à¢ÒVÖ&FÆâVævv¦–â†'W2F&’'VÆâFW&¶†—"†v"6—6&öâFWF&Væ"’à¢ÒFVÆC¢¦–¶&W&æv¶BÖVÆWvF’¦ÒFVfVÇB²FöÆW&ç6’ÂÖVæ—BFVÆBF–†—GVæp¢F&’¦ÒFVfVÇB9r÷FöævâW"ÖVæ—B†FVfVÇBÒF–F²F—÷Föær’à¢ÒÆVÖ'W#¢ÖVæ—B6WFVÆ‚¦ÒVÆærFVfVÇB9rF&–bW"¦Ò†FVfVÇB’à¢Ò&öâb&öçW2–ær&VÇVÒF—&÷6W22æBâ¶†—"'VÆâW&–öFR–·WBF–†—GVærà¢6WFVÆ‚F–&–"ÂFFFW&·Væ6“²ÖVÖ&FÆ¶âVævv¦–âÖVÖ'V¶¶VÖ&Æ’à 

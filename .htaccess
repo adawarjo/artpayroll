@@ -1,9 +1,5 @@
-Options -Indexes
-<FilesMatch "^(config\.php|database\.sql|README\.md|config\.example\.php)$">
- Require all denied
+# File yang tidak boleh diunduh lewat browser: SQL, dokumentasi, catatan, log, cadangan, file tersembunyi.
+# File PHP & aset (assets/, manifest.json, offline.html) tetap bisa dibuka.
+<FilesMatch "(?i)(^\.|\.(sql|md|text|txt|log|bak)$)">
+    Require all denied
 </FilesMatch>
-<IfModule mod_headers.c>
- Header always set X-Content-Type-Options "nosniff"
- Header always set X-Frame-Options "DENY"
- Header always set Referrer-Policy "strict-origin-when-cross-origin"
-</IfModule>

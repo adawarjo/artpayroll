@@ -1,0 +1,2 @@
+# Folder ini hanya di-include oleh PHP, tidak untuk dibuka langsung lewat browser.
+Require all denied
