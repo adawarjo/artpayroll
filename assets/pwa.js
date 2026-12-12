@@ -66,13 +66,14 @@
     }
     nav.replaceChildren(...[
       dashboardItem,
-      group('Data', 'bi-grid', ['art', 'absensi', 'rekap', 'rekap_gaji']),
+      group('Data', 'bi-grid', ['art', 'absensi']),
+      group('Rekap', 'bi-clipboard-data', ['rekap', 'rekap_gaji', 'rekap_biaya', 'riwayat']),
       group('Keuangan', 'bi-wallet2', ['bon', 'bonus', 'gaji']),
       group('Pengaturan', 'bi-sliders', ['libur', 'pengaturan'])
     ].filter(Boolean));
   }
 
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});   // hanya jalan di HTTPS / localhost
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw-v6.js').catch(() => {});   // server-first; cache hanya cadangan offline
 
   const tombol = document.querySelectorAll('.btn-install');
   const sudahApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;

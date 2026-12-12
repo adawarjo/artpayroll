@@ -142,3 +142,19 @@ CREATE TABLE hari_libur (
   tanggal DATE PRIMARY KEY,
   keterangan VARCHAR(150) NOT NULL
 ) ENGINE=InnoDB;
+
+-- Riwayat perubahan data bisnis (tidak ikut backup agar histori tetap tersedia setelah pemulihan)
+CREATE TABLE audit_log (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  actor_id INT NULL,
+  actor_name VARCHAR(100) NOT NULL,
+  action VARCHAR(64) NOT NULL,
+  entity VARCHAR(40) NOT NULL,
+  record_id VARCHAR(100) NOT NULL,
+  operation ENUM('buat','ubah','hapus') NOT NULL,
+  old_data LONGTEXT NULL,
+  new_data LONGTEXT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_audit_created (created_at),
+  KEY idx_audit_entity (entity, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

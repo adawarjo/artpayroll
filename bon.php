@@ -60,10 +60,10 @@ $totSisa = array_sum(array_column($rows, 'sisa'));
           <td data-label="Sisa" class="text-end text-nowrap"><?= $lunas ? '<span class="badge bg-success">Lunas</span>' : '<b class="text-danger">' . rupiah($r['sisa']) . '</b>' ?></td>
           <td class="aksi text-end text-nowrap">
             <?php if ($r['kali']): ?>
-              <button class="btn btn-sm btn-outline-secondary" title="Riwayat potongan" onclick='riwayat(<?= $r['id'] ?>, <?= json_encode($r['nama'] . ' – ' . rupiah($r['jumlah']), JSON_HEX_APOS | JSON_HEX_TAG) ?>)'><i class="bi bi-clock-history"></i></button>
+              <button class="btn btn-sm btn-outline-secondary" title="Riwayat potongan" onclick='riwayat(<?= $r['id'] ?>, <?= json_encode($r['nama'] . ' – ' . rupiah($r['jumlah']), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>)'><i class="bi bi-clock-history"></i></button>
             <?php endif; ?>
             <?php if (!$lunas): ?>
-              <button class="btn btn-sm btn-outline-primary" onclick='openForm(<?= json_encode($r, JSON_HEX_APOS | JSON_HEX_TAG) ?>)'><i class="bi bi-pencil"></i></button>
+              <button class="btn btn-sm btn-outline-primary" onclick='openForm(<?= json_encode($r, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>)'><i class="bi bi-pencil"></i></button>
             <?php endif; ?>
             <?php if (!$r['kali']): ?>
               <button class="btn btn-sm btn-outline-danger" onclick="confirmAction('bon_delete',{id:<?= $r['id'] ?>})"><i class="bi bi-trash"></i></button>

@@ -22,7 +22,7 @@ $rows = db()->query('SELECT a.*, (SELECT COUNT(*) FROM penggajian p WHERE p.art_
           <td data-label="Tanggal masuk"><?= $r['tanggal_masuk'] ? tgl_indo($r['tanggal_masuk']) : '-' ?></td>
           <td data-label="Status"><?= $r['aktif'] ? '<span class="badge bg-success">Aktif</span>' : '<span class="badge bg-light text-dark">Nonaktif</span>' ?></td>
           <td class="aksi text-end text-nowrap">
-            <button class="btn btn-sm btn-outline-primary" onclick='openForm(<?= json_encode($r, JSON_HEX_APOS) ?>)'><i class="bi bi-pencil"></i></button>
+            <button class="btn btn-sm btn-outline-primary" onclick='openForm(<?= json_encode($r, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>)'><i class="bi bi-pencil"></i></button>
             <?php if ($r['n_gaji']): // punya riwayat gaji: hanya bisa dinonaktifkan ?>
               <?php if ($r['aktif']): ?>
                 <button class="btn btn-sm btn-outline-secondary" title="Nonaktifkan" onclick="confirmAction('art_aktif',{id:<?= $r['id'] ?>,aktif:0},'ART tidak muncul lagi di absensi & penggajian. Riwayat <?= $r['n_gaji'] ?> slip gaji tetap tersimpan.','Nonaktifkan ART ini?')"><i class="bi bi-archive"></i></button>

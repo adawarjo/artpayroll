@@ -8,6 +8,8 @@ $menu = [
     'absensi'    => ['bi-calendar-check', 'Absensi'],
     'rekap'      => ['bi-calendar3', 'Rekap Absensi'],
     'rekap_gaji' => ['bi-file-earmark-bar-graph', 'Rekap Gaji'],
+    'rekap_biaya' => ['bi-cash-stack', 'Rekap Biaya Rumah Tangga'],
+    'riwayat'    => ['bi-clock-history', 'Riwayat Perubahan'],
     'bon'        => ['bi-cash-coin', 'Bon / Kasbon'],
     'bonus'      => ['bi-gift', 'Bonus'],
     'gaji'       => ['bi-wallet2', 'Penggajian'],
@@ -15,7 +17,7 @@ $menu = [
     'pengaturan' => ['bi-gear', 'Pengaturan'],
 ];
 // Menu yang digabung jadi dropdown, tampil di posisi menu pertamanya
-$grupMenu = ['rekap' => ['bi-clipboard-data', 'Rekap', ['rekap', 'rekap_gaji']]];
+$grupMenu = ['rekap' => ['bi-clipboard-data', 'Rekap', ['rekap', 'rekap_gaji', 'rekap_biaya', 'riwayat']]];
 $diGrup = array_merge(...array_column($grupMenu, 2));
 ?>
 <!doctype html>

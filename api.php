@@ -6,6 +6,8 @@ if (empty($_SESSION['user'])) json_out(false, 'Sesi habis, silakan login ulang.'
 if (!csrf_valid()) json_out(false, 'Token keamanan tidak cocok (sesi berganti). Muat ulang halaman lalu ulangi.', ['csrf' => true]);
 
 $pdo = db();
+require_once __DIR__ . '/inc/audit.php';
+audit_mulai($pdo, (string)($_POST['action'] ?? ''), $_SESSION['user']);
 $p = fn($k, $d = '') => trim($_POST[$k] ?? $d);
 $angka = fn($k) => (float)preg_replace('/\D/', '', $_POST[$k] ?? '0');
 $validTgl = fn($t) => (bool)DateTime::createFromFormat('Y-m-d', $t);
@@ -262,6 +264,7 @@ try {
         $st = $pdo->prepare('SELECT password FROM users WHERE id=?'); $st->execute([$_SESSION['user']['id']]);
         if (!password_verify($p('lama'), $st->fetchColumn())) json_out(false, 'Password lama salah.');
         $pdo->prepare('UPDATE users SET password=? WHERE id=?')->execute([password_hash($p('baru'), PASSWORD_DEFAULT), $_SESSION['user']['id']]);
+        $GLOBALS['artpayroll_audit']['account_event'] = 'password diperbarui';
         lupakan_login((int)$_SESSION['user']['id']);   // simpan login di perangkat lain tidak berlaku lagi
         unset($_SESSION['wajib_ganti']);
         json_out(true, 'Password berhasil diganti.');
@@ -312,6 +315,7 @@ try {
         for ($kode = '', $i = 0; $i < 16; $i++) $kode .= $huruf[random_int(0, strlen($huruf) - 1)];
         $pdo->prepare('REPLACE INTO pengaturan (kunci, nilai) VALUES (?,?)')
             ->execute(["kode_pulih_$uid", json_encode(['h' => password_hash($kode, PASSWORD_DEFAULT), 't' => date('Y-m-d')])]);
+        $GLOBALS['artpayroll_audit']['account_event'] = 'kode pemulihan dibuat';
         json_out(true, 'Kode pemulihan dibuat.', ['kode' => implode('-', str_split($kode, 4))]);
 
     default:
@@ -320,8 +324,10 @@ try {
 } catch (PDOException $ex) {
     if ($pdo->inTransaction()) $pdo->rollBack();
     if ($ex->getCode() == 23000 && ($_POST['action'] ?? '') === 'gaji_proses') json_out(false, 'Gaji periode ini sudah diproses.');
-    json_out(false, 'Kesalahan database: ' . $ex->getMessage());
+    error_log(sprintf('ArtPayroll database error: action=%s user_id=%s error=%s at %s:%d', (string)($_POST['action'] ?? 'unknown'), (string)($_SESSION['user']['id'] ?? 'unknown'), $ex->getMessage(), basename($ex->getFile()), $ex->getLine()));
+    json_out(false, 'Terjadi kesalahan database. Silakan coba lagi atau hubungi administrator.');
 } catch (Throwable $ex) {
     if ($pdo->inTransaction()) $pdo->rollBack();
-    json_out(false, 'Kesalahan aplikasi: ' . $ex->getMessage() . ' (' . basename($ex->getFile()) . ':' . $ex->getLine() . ')');
+    error_log(sprintf('ArtPayroll application error: action=%s user_id=%s error=%s at %s:%d', (string)($_POST['action'] ?? 'unknown'), (string)($_SESSION['user']['id'] ?? 'unknown'), $ex->getMessage(), basename($ex->getFile()), $ex->getLine()));
+    json_out(false, 'Terjadi kesalahan aplikasi. Silakan coba lagi atau hubungi administrator.');
 }

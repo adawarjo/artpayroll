@@ -22,7 +22,10 @@ $log = [];
 $jalan = function (string $judul, bool $sudah, callable $aksi) use (&$log) {
     if ($sudah) { $log[] = ['secondary', $judul, 'sudah ada']; return; }
     try { $aksi(); $log[] = ['success', $judul, 'ditambahkan']; }
-    catch (Throwable $e) { $log[] = ['danger', $judul, $e->getMessage()]; }
+    catch (Throwable $e) {
+        error_log(sprintf('ArtPayroll database upgrade step failed: step=%s error=%s at %s:%d', $judul, $e->getMessage(), basename($e->getFile()), $e->getLine()));
+        $log[] = ['danger', $judul, 'gagal; periksa log server'];
+    }
 };
 
 if (csrf_valid()) {
@@ -57,6 +60,14 @@ if (csrf_valid()) {
         FOREIGN KEY (bon_id) REFERENCES bon(id) ON DELETE CASCADE,
         FOREIGN KEY (penggajian_id) REFERENCES penggajian(id) ON DELETE CASCADE) ENGINE=InnoDB'));
 
+    $jalan('Tabel riwayat perubahan', $tabelAda('audit_log'), fn() => $pdo->exec('CREATE TABLE audit_log (
+        id BIGINT AUTO_INCREMENT PRIMARY KEY, actor_id INT NULL, actor_name VARCHAR(100) NOT NULL,
+        action VARCHAR(64) NOT NULL, entity VARCHAR(40) NOT NULL, record_id VARCHAR(100) NOT NULL,
+        operation ENUM(\'buat\',\'ubah\',\'hapus\') NOT NULL, old_data LONGTEXT NULL, new_data LONGTEXT NULL,
+        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        KEY idx_audit_created (created_at), KEY idx_audit_entity (entity, created_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4'));
+
     // Bon lama (v1) yang sudah dipotong -> pindahkan ke bon_bayar, lalu hapus kolom lama
     $jalan('Pindah data bon lama', !$kolomAda('bon', 'penggajian_id'), function () use ($pdo) {
         $pdo->exec('INSERT INTO bon_bayar (bon_id, penggajian_id, jumlah, sisa)
@@ -71,6 +82,7 @@ if (csrf_valid()) {
     unset($_SESSION['skema_ok']);
 }
 $sisa = cek_skema();
+if (!$tabelAda('audit_log')) $sisa[] = 'tabel audit_log';
 
 require 'inc/header.php';
 ?>
@@ -87,6 +99,8 @@ require 'inc/header.php';
   <?php if (!$sisa): ?>
     <div class="alert alert-success"><i class="bi bi-check-circle"></i> Database sudah versi terbaru. Semua fitur siap dipakai.</div>
     <a href="gaji.php" class="btn btn-success"><i class="bi bi-wallet2"></i> Ke Penggajian</a>
+    <a href="riwayat.php" class="btn btn-outline-success"><i class="bi bi-clock-history"></i> Riwayat Perubahan</a>
+    <a href="rekap_biaya.php" class="btn btn-outline-success"><i class="bi bi-cash-stack"></i> Rekap Biaya Rumah Tangga</a>
   <?php else: ?>
     <div class="alert alert-warning">Bagian yang belum ada: <b><?= e(implode(', ', $sisa)) ?></b>.
       Klik tombol di bawah. Data lama tidak dihapus, dan proses ini aman diulang.</div>

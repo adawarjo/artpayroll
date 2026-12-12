@@ -125,7 +125,7 @@ $totalBayar = 0;
             <a href="<?= e(wa_slip_url(slip_data((int)$done['id']))) ?>" target="_blank" rel="noopener" class="btn btn-sm btn-outline-success" title="Kirim slip lewat WhatsApp"><i class="bi bi-whatsapp"></i></a>
             <button class="btn btn-sm btn-outline-danger" onclick="confirmAction('gaji_batal',{id:<?= $done['id'] ?>},'Bon & bonus terkait akan kembali berstatus belum diproses.','Batalkan penggajian?')"><i class="bi bi-arrow-counterclockwise"></i> Batal</button>
           <?php else: ?>
-            <button class="btn btn-sm btn-success flex-fill" onclick='bayar(<?= json_encode($swal, JSON_HEX_APOS | JSON_HEX_TAG) ?>)'><i class="bi bi-cash-stack"></i> Bayar</button>
+            <button class="btn btn-sm btn-success flex-fill" onclick='bayar(<?= json_encode($swal, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>)'><i class="bi bi-cash-stack"></i> Bayar</button>
           <?php endif; ?>
         </div>
       </div>

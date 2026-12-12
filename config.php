@@ -13,6 +13,8 @@ date_default_timezone_set('Asia/Jakarta');
 session_name('GAJIART_SESS');
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off']);
 session_start();
+header('Cache-Control: no-store, no-cache, must-revalidate');
+header('Pragma: no-cache');
 header('X-Frame-Options: SAMEORIGIN');   // cegah halaman dimuat dalam iframe situs lain (clickjacking)
 header("Content-Security-Policy: frame-ancestors 'self'");
 
