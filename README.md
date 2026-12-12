@@ -2,11 +2,19 @@
 
 PHP 8 + MySQL/MariaDB (PDO), Bootstrap 5, SweetAlert2.
 
-## Upgrade dari versi 1
-Jika database lama sudah berisi data: timpa semua file PHP (kecuali `config.php`),
-login, lalu buka **`upgrade.php`** dan klik **Upgrade Sekarang**. Alternatifnya, import
-`upgrade_v2.sql` lewat phpMyAdmin. Keduanya aman dijalankan berkali-kali.
-Instalasi baru cukup `database.sql`.
+## Upgrade sistem lama
+
+> **Jangan import `database.sql` ke database lama** karena itu untuk instalasi baru. Upgrade mempertahankan data yang sudah ada.
+
+1. **Buat backup.** Dari aplikasi lama, buka **Pengaturan → Unduh backup**. Simpan juga salinan database melalui phpMyAdmin atau `mysqldump` sebelum melanjutkan.
+2. **Perbarui file aplikasi.** Salin file versi terbaru ke folder aplikasi lama. Pertahankan `config.php` agar alamat database dan kredensial tetap sesuai. Jangan ikut menyalin file percakapan atau data lokal.
+3. **Jalankan migrasi.** Login kembali, buka **`upgrade.php`**, lalu klik **Upgrade Sekarang**. Halaman ini menambahkan kolom/tabel yang diperlukan (termasuk bon cicilan, hari libur, login tersimpan, dan riwayat perubahan) dan aman dibuka ulang.
+4. **Pastikan selesai.** Tunggu sampai halaman menyatakan database versi terbaru. Buka dashboard, lalu periksa menu **Rekap → Rekap Biaya Rumah Tangga** dan **Riwayat Perubahan**.
+
+Jika halaman `upgrade.php` tidak dapat digunakan, pilih database aplikasi di phpMyAdmin dan import berurutan: **`upgrade_v2.sql`**, lalu **`upgrade_v3_riwayat.sql`**. Skrip v3 juga menyiapkan tabel login tersimpan. Jangan jalankan `database.sql` pada database yang sudah berisi data.
+
+Instalasi baru cukup membuat database kosong lalu mengimpor `database.sql`.
+
 
 ## Instalasi (XAMPP / Laragon)
 1. Salin folder `payroll-art` ke `htdocs` (XAMPP) atau `www` (Laragon).

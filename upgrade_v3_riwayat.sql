@@ -5,6 +5,15 @@
 -- Aman dijalankan berulang kali.
 -- =========================================================
 
+CREATE TABLE IF NOT EXISTS user_tokens (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  selector CHAR(24) NOT NULL UNIQUE,
+  validator_hash CHAR(64) NOT NULL,
+  expires DATETIME NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
 CREATE TABLE IF NOT EXISTS audit_log (
   id BIGINT AUTO_INCREMENT PRIMARY KEY,
   actor_id INT NULL,
